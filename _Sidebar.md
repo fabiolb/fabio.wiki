@@ -10,6 +10,7 @@
    * [Amazon ELB](./Deployment#amazon-elb)
    * [Amazon API Gateway](./Deployment#amazon-api-gateway)
 + [Features](./Features)
+   * [Graceful Shutdown](./Features#graceful-shutdown)
    * [Graphite Support](./Features#graphite-support)
    * [HTTP Header](./Features#http-header-support)
    * [PROXY Protocol](./Features#proxy-protocol-support)
