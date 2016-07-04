@@ -12,6 +12,7 @@
 + [Features](./Features)
    * [HTTP Header](./Features#http-header-support)
    * [PROXY Protocol](./Features#proxy-protocol-support)
+   * [Request Debugging](./Features#request-debugging)
    * [Request Tracing](./Features#request-tracing)
    * [Traffic Shaping](./Features#dynamic-traffic-shaping)
    * [Websockets](./Features#websocket-support)
