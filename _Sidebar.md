@@ -16,5 +16,6 @@
 + [Performance](./Performance)
 + [Service Configuration](./Service-Configuration)
    * [Consul and ${DC}](./Service-Configuration#consul-and-the-dc-variable)
++ [Manual Overrides](./Manual-Overrides)
 + [Contributing](./Contributing)
 + [Why fabio?](./Why-build-another-HTTP-router%3F)
