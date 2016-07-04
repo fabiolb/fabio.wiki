@@ -1,5 +1,19 @@
 The following list provides a list of features supported by fabio. 
 
+## Debugging
+##### 1.0.0
+
+To send a request from the command line via the fabio using `curl`
+you should send it as follows:
+
+```
+curl -v -H 'Host: foo.com' 'http://localhost:9999/path'
+```
+
+The `-x` or `--proxy` options will most likely not work as you expect as they
+send the full URL instead of just the request URI which usually does not match
+any route but the default one - if configured.
+
 ## Dynamic Traffic Shaping
 ##### 1.0.0
 
@@ -15,6 +29,26 @@ In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forward
 
 fabio transparently supports the HA Proxy [PROXY protocol](http://www.haproxy.org/download/1.5/doc/proxy-protocol.txt) version 1 which is used by HA Proxy, (Amazon ELB)[http://docs.aws.amazon.com/ElasticLoadBalancing/latest/DeveloperGuide/enable-proxy-protocol.html] 
 and others to transmit the remote address and port of the client without using headers.
+
+## Request Tracing
+##### 1.0.0
+
+To trace how a request is routed you can add a `Trace` header with an non-
+empty value which is truncated at 16 characters to keep the log output short.
+
+```
+$ curl -v -H 'Trace: abc' -H 'Host: foo.com' 'http://localhost:9999/bar/baz'
+
+2015/09/28 21:56:26 [TRACE] abc Tracing foo.com/bar/baz
+2015/09/28 21:56:26 [TRACE] abc No match foo.com/bang
+2015/09/28 21:56:26 [TRACE] abc Match foo.com/
+2015/09/28 22:01:34 [TRACE] abc Routing to http://1.2.3.4:8080/
+```
+
+## Web UI
+##### 1.0.0
+
+fabio supports a Web UI to examine the current routing table and manage the manual overrides. By default it listens on `http://localhost:9998/` which can be changed with the `ui.addr` option. The `ui.title` and `ui.color` options allow customization of the title and the color of the header bar.
 
 ## Websocket Support
 ##### 1.0.5
