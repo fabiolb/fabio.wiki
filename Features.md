@@ -1,16 +1,16 @@
 The following list provides a list of features supported by fabio. 
 
-## HTTP Header Support
-##### 1.1.3
-
-In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forwarded-For`, `X-Forwarded-Port` and `X-Forwarded-Proto` headers are added to HTTP(S) and Websocket requests. Custom headers for the ip address and protocol can be configured with the `proxy.header.clientip`, `proxy.header.tls` and `proxy.header.tls.value` options.
-
 ## Graphite Support
 ##### 1.0.0
 
 fabio collects metrics per route and can send them to a Graphite server. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
 
 Other metrics backends can be added as long as they are supported by the [github.com/rcrowley/go-metrics](https://github.com/rcrowley/go-metrics) library.
+
+## HTTP Header Support
+##### 1.1.3
+
+In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forwarded-For`, `X-Forwarded-Port` and `X-Forwarded-Proto` headers are added to HTTP(S) and Websocket requests. Custom headers for the ip address and protocol can be configured with the `proxy.header.clientip`, `proxy.header.tls` and `proxy.header.tls.value` options.
 
 ## PROXY Protocol Support
 ##### 1.1.3
