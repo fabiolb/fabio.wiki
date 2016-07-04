@@ -1,12 +1,13 @@
 This is how you use fabio in your setup:
 
-1. Register your service in consul
+1. Register your service in [consul](https://consul.io/)
 2. Register a **health check** in consul as described [here](https://consul.io/docs/agent/checks.html).
    Make sure the health check is **passing** since fabio will only watch services
    which have a passing health check.
 3. Register one `urlprefix-` tag per `host/path` prefix it serves,
-   e.g. `urlprefix-/css`, `urlprefix-/static`, `urlprefix-mysite.com/`
-4. Start fabio without a config file (assuming a consul agent on `localhost:8500`)
+   e.g. `urlprefix-/css`, `urlprefix-i.com/static`, `urlprefix-mysite.com/`
+   The path must contain a slash.
+4. Start fabio without a config file (assuming a running consul agent on `localhost:8500`)
    Watch the log output how fabio picks up the route to your service.
    Try starting/stopping your service to see how the routing table changes instantly.
 5. Send all your HTTP traffic to fabio on port `9999`
