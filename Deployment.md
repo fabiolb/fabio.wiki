@@ -1,5 +1,3 @@
-## Deployment
-
 The main use-case for fabio is to distribute incoming HTTP(S) requests
 from the internet to frontend (FE) services which can handle these requests.
 In this scenario the FE services then use the service discovery feature in
