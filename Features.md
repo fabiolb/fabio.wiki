@@ -1,20 +1,17 @@
 The following list provides a list of features supported by fabio. 
 
-## Debugging
-##### 1.0.0
+## HTTP Header Support
+##### 1.1.3
 
-To send a request from the command line via the fabio using `curl`
-you should send it as follows:
+In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forwarded-For`, `X-Forwarded-Port` and `X-Forwarded-Proto` headers are added to HTTP(S) and Websocket requests. Custom headers for the ip address and protocol can be configured with the `proxy.header.clientip`, `proxy.header.tls` and `proxy.header.tls.value` options.
 
-```
-curl -v -H 'Host: foo.com' 'http://localhost:9999/path'
-```
+## PROXY Protocol Support
+##### 1.1.3
 
-The `-x` or `--proxy` options will most likely not work as you expect as they
-send the full URL instead of just the request URI which usually does not match
-any route but the default one - if configured.
+fabio transparently supports the HA Proxy [PROXY protocol](http://www.haproxy.org/download/1.5/doc/proxy-protocol.txt) version 1 which is used by HA Proxy, (Amazon ELB)[http://docs.aws.amazon.com/ElasticLoadBalancing/latest/DeveloperGuide/enable-proxy-protocol.html] 
+and others to transmit the remote address and port of the client without using headers.
 
-## Dynamic Traffic Shaping
+## Traffic Shaping
 ##### 1.0.0
 
 fabio allows to control the amount of traffic a set of service instances will
@@ -33,16 +30,19 @@ publishing the same prefix.
 route weight service-b www.kjca.dev/auth/ weight 0.05 tags "version-15,dc-fra"
 ```
 
-## HTTP Header Support
-##### 1.1.3
+## Request Debugging
+##### 1.0.0
 
-In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forwarded-For`, `X-Forwarded-Port` and `X-Forwarded-Proto` headers are added to HTTP(S) and Websocket requests. Custom headers for the ip address and protocol can be configured with the `proxy.header.clientip`, `proxy.header.tls` and `proxy.header.tls.value` options.
+To send a request from the command line via the fabio using `curl`
+you should send it as follows:
 
-## PROXY Protocol Support
-##### 1.1.3
+```
+curl -v -H 'Host: foo.com' 'http://localhost:9999/path'
+```
 
-fabio transparently supports the HA Proxy [PROXY protocol](http://www.haproxy.org/download/1.5/doc/proxy-protocol.txt) version 1 which is used by HA Proxy, (Amazon ELB)[http://docs.aws.amazon.com/ElasticLoadBalancing/latest/DeveloperGuide/enable-proxy-protocol.html] 
-and others to transmit the remote address and port of the client without using headers.
+The `-x` or `--proxy` options will most likely not work as you expect as they
+send the full URL instead of just the request URI which usually does not match
+any route but the default one - if configured.
 
 ## Request Tracing
 ##### 1.0.0
@@ -59,12 +59,13 @@ $ curl -v -H 'Trace: abc' -H 'Host: foo.com' 'http://localhost:9999/bar/baz'
 2015/09/28 22:01:34 [TRACE] abc Routing to http://1.2.3.4:8080/
 ```
 
+## Websocket Support
+##### 1.0.5
+
+fabio transparently supports Websocket connections by detecting the `Upgrade: websocket` header in the incoming HTTP(S) request. See [Websockets](./Websockets) for more details.
+
 ## Web UI
 ##### 1.0.0
 
 fabio supports a Web UI to examine the current routing table and manage the manual overrides. By default it listens on `http://localhost:9998/` which can be changed with the `ui.addr` option. The `ui.title` and `ui.color` options allow customization of the title and the color of the header bar.
 
-## Websocket Support
-##### 1.0.5
-
-fabio transparently supports Websocket connections by detecting the `Upgrade: websocket` header in the incoming HTTP(S) request. See [Websockets](./Websockets) for more details.
