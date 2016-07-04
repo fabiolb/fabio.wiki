@@ -12,6 +12,7 @@
 + [Features](./Features)
    * [HTTP Header](./Features#http-header-support)
    * [PROXY Protocol](./Features#proxy-protocol-support)
+   * [Traffic Shaping](./Features#traffic-shaping)
    * [Websockets](./Features#websocket-support)
 + [Performance](./Performance)
 + [Service Configuration](./Service-Configuration)
