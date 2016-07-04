@@ -14,5 +14,6 @@
    * [PROXY Protocol](./Features#proxy-protocol-support)
    * [Websockets](./Features#websocket-support)
 + [Performance](./Performance)
++ [Service Configuration](./Service-Configuration)
 + [Contributing](./Contributing)
 + [Why fabio?](./Why-build-another-HTTP-router%3F)
