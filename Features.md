@@ -3,7 +3,7 @@ The following list provides a list of features supported by fabio.
 ## Graphite Support
 ##### 1.0.0
 
-fabio collects metrics per route and can send them to a Graphite server. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
+fabio collects metrics per route and service instance as well as running totals to avoid computing large amounts of metrics. The metrics can be send to a Graphite server or stdout. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
 
 Other metrics backends can be added as long as they are supported by the [github.com/rcrowley/go-metrics](https://github.com/rcrowley/go-metrics) library.
 
