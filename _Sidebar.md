@@ -11,6 +11,7 @@
    * [Amazon API Gateway](./Deployment#amazon-api-gateway)
 + [Features](./Features)
    * [Docker Support](./Features#docker-support)
+   * [Dynamic Reloading](./Features#dynamic-reloading)
    * [Graceful Shutdown](./Features#graceful-shutdown)
    * [Graphite Support](./Features#graphite-support)
    * [HTTP Header](./Features#http-header-support)
