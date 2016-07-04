@@ -58,10 +58,41 @@ internet -- HTTP/HTTPS --> LB -+- HTTP -> fabio -+-> service-b (host-b)
                                +- HTTP -> fabio -+-> service-c (host-c)
 ```
 
+### Amazon ELB
+
+You can deploy fabio behind an [Amazon ELB]() and enable [PROXY protocol support](http://docs.aws.amazon.com/ElasticLoadBalancing/latest/DeveloperGuide/enable-proxy-protocol.html)
+to get the remote address and port of the client.
+
+```
+                                +- HTTP w/PROXY proto -> fabio -+-> service-a (host-a)
+                                |                               |
+internet -- HTTP/HTTPS --> ELB -+- HTTP w/PROXY proto -> fabio -+-> service-b (host-b)
+                                |                               |
+                                +- HTTP w/PROXY proto -> fabio -+-> service-c (host-c)
+```
+
+
 ### Amazon API Gateway
 
 You can deploy fabio as the target of an [Amazon API Gateway](https://aws.amazon.com/api-gateway/).
-To authenticate calls from the API Gateway you can configure an HTTPS listener which uses TLS Client Certificate authentication as follows:
+
+```
+                                   +- HTTP -> fabio -+-> service-a (host-a)
+                                   |                 |
+internet -- HTTP/HTTPS --> API GW -+- HTTP -> fabio -+-> service-b (host-b)
+                                   |                 |
+                                   +- HTTP -> fabio -+-> service-c (host-c)
+```
+
+You can authenticate calls from the API Gateway with a client certificate. This requires that you 
+configure an HTTPS listener on fabio with a valid certificate. 
+
+```
+internet -- HTTPS --> API GW -+- HTTPS w/client cert -> fabio -+-> service
+```
+
+To enable fabio to validate the Amazon
+generated certificate you need to configure the `aws.apigw.cert.cn` as follows:
 
     proxy.addr = 1.2.3.4:9999;your/cert.pem;your/key.pem;api-gw-cert.pem
     aws.apigw.cert.cn = ApiGateway
