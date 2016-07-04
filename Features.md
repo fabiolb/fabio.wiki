@@ -1,5 +1,7 @@
 The following list provides a list of features supported by fabio. 
 
+To examine all configuration options please check the well documented [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
+
 ## Graphite Support
 ##### 1.0.0
 
