@@ -1,5 +1,9 @@
 The following list provides a list of features supported by fabio. 
-More configuration options can be found in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
+
+## Dynamic Traffic Shaping
+##### 1.0.0
+
+fabio supports dynamic traffic shaping ("send 5% of the requests to the new version") independent of the number of running instances. See [Traffic Shaping](./Traffic-Shaping) for more details.
 
 ## HTTP Header Support
 ##### 1.1.3
