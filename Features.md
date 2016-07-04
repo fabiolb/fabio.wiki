@@ -2,6 +2,25 @@ The following list provides a list of features supported by fabio.
 
 Check out [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) for a full list of config options.
 
+## Docker Support
+##### 1.0.0
+
+To run fabio within Docker use the official Docker image and mount your own config file to `/etc/fabio/fabio.properties`
+
+    docker run -d -p 9999:9999 -p 9998:9998 -v $PWD/fabio/fabio.properties:/etc/fabio/fabio.properties magiconair/fabio
+
+If you want to run the Docker image with one or more SSL certificates then
+you can store your configuration and certificates in `/etc/fabio` and mount
+the entire directory, e.g.
+
+    $ cat ~/fabio/fabio.properties
+    proxy.addr=:443;/etc/fabio/ssl/mycert.pem;/etc/fabio/ssl/mykey.pem
+
+    docker run -d -p 443:443 -p 9998:9998 -v $PWD/fabio:/etc/fabio magiconair/fabio
+
+The official Docker image contains the root CA certificates from a recent and updated
+Ubuntu 12.04.5 LTS installation.
+
 ## Graceful Shutdown
 ##### 1.0.0
 
