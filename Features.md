@@ -21,6 +21,11 @@ the entire directory, e.g.
 The official Docker image contains the root CA certificates from a recent and updated
 Ubuntu 12.04.5 LTS installation.
 
+## Dynamic Reloading
+##### 1.0.0
+
+fabio watches services in consul and reloads its configuration on every change without interrupting existing connections.
+
 ## Graceful Shutdown
 ##### 1.0.0
 
