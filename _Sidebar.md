@@ -12,6 +12,7 @@
 + [Features](./Features)
    * [HTTP Header](./Features#http-header-support)
    * [PROXY Protocol](./Features#proxy-protocol-support)
+   * [Graphite Support](./Features#graphite-support)
    * [Request Debugging](./Features#request-debugging)
    * [Request Tracing](./Features#request-tracing)
    * [Traffic Shaping](./Features#traffic-shaping)
