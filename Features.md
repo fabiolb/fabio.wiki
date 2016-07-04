@@ -12,3 +12,7 @@ In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forward
 fabio transparently supports the HA Proxy [PROXY protocol](http://www.haproxy.org/download/1.5/doc/proxy-protocol.txt) version 1 which is used by HA Proxy, (Amazon ELB)[http://docs.aws.amazon.com/ElasticLoadBalancing/latest/DeveloperGuide/enable-proxy-protocol.html] 
 and others to transmit the remote address and port of the client without using headers.
 
+## Websocket Support
+##### 1.0.5
+
+fabio transparently supports Websocket connections by detecting the `Upgrade: websocket` header in the incoming HTTP(S) request.
