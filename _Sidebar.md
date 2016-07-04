@@ -9,5 +9,8 @@
    * [Behind existing LB](./Deployment#behind-an-existing-lbgateway)
    * [Amazon ELB](./Deployment#amazon-elb)
    * [Amazon API Gateway](./Deployment#amazon-api-gateway)
++ [Features](./Features)
+   * [HTTP Header](./Features#http-header-support)
+   * [PROXY Protocol](./Features#proxy-protocol-support)
 + [Contributing](./Contributing)
 + [Why fabio?](./Why-build-another-HTTP-router%3F)
