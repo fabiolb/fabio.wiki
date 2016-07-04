@@ -28,4 +28,4 @@ and run `fabio -cfg fabio.properties`. You might also want to set the
 `proxy.header.clientip`, `proxy.header.tls` and `proxy.header.tls.value`
 options.
 
-Check the [Debugging](#debugging) section to see how to test fabio with `curl`.
+Check the [Debugging](./Features#request-debugging) section to see how to test fabio with `curl`.
