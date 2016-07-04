@@ -19,4 +19,4 @@ and others to transmit the remote address and port of the client without using h
 ## Websocket Support
 ##### 1.0.5
 
-fabio transparently supports Websocket connections by detecting the `Upgrade: websocket` header in the incoming HTTP(S) request.
+fabio transparently supports Websocket connections by detecting the `Upgrade: websocket` header in the incoming HTTP(S) request. See [Websockets](./Websockets) for more details.
