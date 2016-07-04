@@ -1,5 +1,3 @@
-## Why build another HTTP router?
-
 Both hardware and software routers like Citrix Netscaler, F5 Big IP, haproxy,
 varnish, nginx or apache require some form of configuration - the routing
 table - to route incoming traffic to services which can handle them. The
