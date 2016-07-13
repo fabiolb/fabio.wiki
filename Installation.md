@@ -4,6 +4,8 @@ To install fabio you need Go 1.5.3 or higher. Run
 
     go get github.com/eBay/fabio                        (>= go1.6)
 
+    brew install fabio                                  (OSX/macOS)
+
 To start fabio run
 
     ./fabio
