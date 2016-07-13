@@ -5,6 +5,7 @@ Install from source, [binary](https://github.com/eBay/fabio/releases), [Docker](
     go get github.com/eBay/fabio                        (>= go1.6)
 
     brew install fabio                                  (OSX/macOS)
+    brew install --devel fabio                          (install devel release if available)
 
     docker pull magiconair/fabio                        (Docker)
 
