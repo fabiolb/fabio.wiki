@@ -1,4 +1,4 @@
-To install fabio you need Go 1.5.3 or higher. Run
+Install from source, [binary](https://github.com/eBay/fabio/releases), [Docker](https://hub.docker.com/r/magiconair/fabio/) or [Homebrew](http://brew.sh).
 
     GO15VENDOREXPERIMENT=1 go get github.com/eBay/fabio (go1.5.x)
 
