@@ -6,6 +6,10 @@ To install fabio you need Go 1.5.3 or higher. Run
 
     brew install fabio                                  (OSX/macOS)
 
+    docker pull magiconair/fabio                        (Docker)
+
+    https://github.com/eBay/fabio/releases              (pre-built binaries for Linux and OSX/macOS)
+
 To start fabio run
 
     ./fabio
