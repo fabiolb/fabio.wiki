@@ -1,4 +1,4 @@
-fabio has support for dynamic certificate stores which allow you to store certificates in a central place and update them at runtime without restarting fabio. As of Go <= 1.7 only TLS certificates can be changed at runtime. For updating client auth certificates [golang issue 16066](https://github.com/golang/go/issues/16066) is open.
+Starting with version 1.2 fabio has support for dynamic certificate stores which allow you to store certificates in a central place and update them at runtime without restarting fabio. As of Go <= 1.7 only TLS certificates can be changed at runtime. For updating client auth certificates [golang issue 16066](https://github.com/golang/go/issues/16066) is open.
 
 Certificate stores are configured with the `proxy.cs` option. 
 You can configure one or multiple stores.
