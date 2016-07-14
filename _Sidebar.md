@@ -10,7 +10,7 @@
    * [Amazon ELB](./Deployment#amazon-elb)
    * [Amazon API Gateway](./Deployment#amazon-api-gateway)
 + [Features](./Features)
-   * [Certificate Stores](./Features#certificate-stores)
+   * [Certificate Stores](./Features#certificate-stores) ⭐️
    * [Docker Support](./Features#docker-support)
    * [Dynamic Reloading](./Features#dynamic-reloading)
    * [Graceful Shutdown](./Features#graceful-shutdown)
