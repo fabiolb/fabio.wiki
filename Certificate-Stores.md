@@ -146,9 +146,9 @@ All certificate stores support the following options:
 
  * `caupgcn` : Upgrade a self-signed client auth certificate with this common-name
             to a CA certificate. Typically used for self-singed certificates
-            for the Amazon AWS Api Gateway certificates which do not have the
+            for the Amazon AWS API Gateway certificates which do not have the
             CA flag set which makes them unsuitable for client certificate
-            authentication in Go. For the AWS Api Gateway set this value
+            authentication in Go. For the AWS API Gateway set this value
             to 'ApiGateway' to allow client certificate authentication.
             This replaces the deprecated parameter 'aws.apigw.cert.cn'
             which was introduced in version 1.1.5.
