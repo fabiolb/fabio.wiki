@@ -24,7 +24,10 @@ The following types of certificate sources are available:
  * [`consul`](#consul) : load certificates from [Consul](https://consul.io/) KV store
  * [`vault`](#vault) : load certificates from [Vault](https://vaultproject.io/)
 
-Scroll down for a list of [examples](#examples).
+All certificate stores offer a set of [common options](#common-options). If you want to use
+client certificate authentication with an Amazon API gateway check the `caupgcn` option there.
+
+At the end you also find a list of [examples](#examples).
 
 ### File
 
