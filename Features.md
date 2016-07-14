@@ -2,6 +2,13 @@ The following list provides a list of features supported by fabio.
 
 Check out [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) for a full list of config options.
 
+## Certificate Stores
+##### 1.2  (⭐️ new feature)
+
+fabio has support for dynamic certificate stores which allow you to store certificates in a central place and update them at runtime without restarting fabio. You can store certificates in files, directories, on HTTP servers in [Consul](https://consul.io/) or in [Vault](https://vaultproject.io/).
+
+See [Certificate Stores](./Certificate-Stores) for more detail.
+
 ## Docker Support
 ##### 1.0.0
 
