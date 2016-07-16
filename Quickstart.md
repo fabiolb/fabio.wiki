@@ -34,11 +34,7 @@ and access the server direct and via fabio
     curl 127.0.0.1:5000/foo   # direct
     curl 127.0.0.1:9999/foo   # via fabio
 
-If you want fabio to handle SSL as well set the `proxy.addr` along with the
-public/private key files in
-[fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties)
-and run `fabio -cfg fabio.properties`. You might also want to set the
-`proxy.header.clientip`, `proxy.header.tls` and `proxy.header.tls.value`
-options.
+fabio can terminate TLS connections and handle client certificate authentication. 
+Check the documentation on [Certificate Stores](./Certificate-Stores) for details.
 
-Check the [Debugging](./Features#request-debugging) section to see how to test fabio with `curl`.
+To test how fabio routes requests check the [Debugging](./Features#request-debugging) section.
