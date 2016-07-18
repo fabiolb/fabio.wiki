@@ -14,5 +14,9 @@ default puts more pressure on the Go 1.5 GC which makes the fabio spend 10% of
 the time in the GC. With `GOGC=800` this drops back to 1-2%. Higher values
 don't provide higher gains.
 
+The benchmarks were performed with [weighttp](https://github.com/lighttpd/weighttp) and the following command:
+
+    ./weighttp -n 1000000 -c 100 -t 16 "http://host:port/static-2k-page.html"
+
 As usual, don't rely on these numbers and perform your own benchmarks. You can
 check the time fabio spends in the GC with `GODEBUG=gctrace=1`.
