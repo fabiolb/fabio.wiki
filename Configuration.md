@@ -1,7 +1,14 @@
-fabio is configured to listen on port 9999 for HTTP traffic and uses
-consul on `localhost:8500` as the default registry backend. To configure
-additional listeners, different backends, enable metrics reporting or
-change other configuration parameters please check the well documented
+One of the main objectives of fabio is that you do not have to configure it to do its job.
+ 
+If you run fabio next to a [consul](https://consul.io/) agent and your services are 
+[configured properly](./Quickstart) all you have to do is start it and forget about it.
+
+By default fabio listens on port `9999` for HTTP traffic and uses
+[consul](https://consul.io/) on `localhost:8500` as the default registry backend. 
+
+Depending on your environment or requirements you may want to configure additional
+listeners, different backends, enable metrics reporting or change other configuration 
+parameters. For this, please check the well documented
 [fabio.properties](https://raw.githubusercontent.com/eBay/fabio/master/fabio.properties)
 file. 
 
