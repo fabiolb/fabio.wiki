@@ -33,13 +33,22 @@ Ubuntu 12.04.5 LTS installation.
 If you use Gliderlabs [Registrator](https://github.com/gliderlabs/registrator) to register your services
 you can pass the `urlprefix-` tags via the `SERVICE_TAGS` environment variable as follows:
 
-    $ docker run -d \
-        --name=registrator \
-        --net=host \        
-        --volume=/var/run/docker.sock:/tmp/docker.sock \
-        -e SERVICE_TAGS=urlprefix-/bar \
-        gliderlabs/registrator:latest \
-        consul://localhost:8500
+```shell
+$ docker run -d \
+    --name=registrator \
+    --net=host \        
+    --volume=/var/run/docker.sock:/tmp/docker.sock \
+    gliderlabs/registrator:latest \
+    consul://localhost:8500
+
+$ docker run -d -p 80:8080 \
+    -e SERVICE_8000_CHECK_HTTP=/foo/healthcheck  \
+    -e SERVICE_8000_NAME=foo \
+    -e SERVICE_CHECK_INTERVAL=10s \
+    -e SERVICE_CHECK_TIMEOUT=5s  \
+    -e SERVICE_TAGS=urlprefix-/foo \
+    test/foo
+```
 
 ### Docker Compose
 
