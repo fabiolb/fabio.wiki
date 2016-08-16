@@ -41,7 +41,7 @@ $ docker run -d \
     gliderlabs/registrator:latest \
     consul://localhost:8500
 
-$ docker run -d -p 80:8080 \
+$ docker run -d -p 80:8000 \
     -e SERVICE_8000_CHECK_HTTP=/foo/healthcheck  \
     -e SERVICE_8000_NAME=foo \
     -e SERVICE_CHECK_INTERVAL=10s \
