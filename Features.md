@@ -28,6 +28,28 @@ the entire directory, e.g.
 The official Docker image contains the root CA certificates from a recent and updated
 Ubuntu 12.04.5 LTS installation.
 
+### Registrator
+
+If you use Gliderlabs [Registrator](https://github.com/gliderlabs/registrator) to register your services
+you can pass the `urlprefix-` tags via the `SERVICE_TAGS` environment variable as follows:
+
+    $ docker run -d \
+        --name=registrator \
+        --net=host \        
+        --volume=/var/run/docker.sock:/tmp/docker.sock \
+        -e SERVICE_TAGS=urlprefix-/bar \
+        gliderlabs/registrator:latest \
+        consul://localhost:8500
+
+### Docker Compose
+
+If you are using [Docker compose](https://docs.docker.com/compose/) you can add the `SERVICE_TAGS`
+to the `environment` section as follows:
+
+    bar:
+      environment:
+        - SERVICE_TAGS=urlprefix-/bar
+
 ## Dynamic Reloading
 ##### 1.0.0
 
