@@ -132,6 +132,10 @@ The `cert` option provides the path to the TLS certificates and the
 `clientca` option provides the path to the certificates for client
 authentication.
 
+The `refresh` option can be set to specify the refresh interval for the TLS
+certificates. Client authentication certificates cannot be refreshed since
+Go does not provide a mechanism for that yet.
+
 The path to vault must be provided in the `VAULT_ADDR` environment
 variable. The token must be provided in the `VAULT_TOKEN` environment
 variable.
