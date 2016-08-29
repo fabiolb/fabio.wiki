@@ -140,6 +140,29 @@ The path to vault must be provided in the `VAULT_ADDR` environment
 variable. The token must be provided in the `VAULT_TOKEN` environment
 variable.
 
+**fabio versions <= 1.2.1** require a token with root and/or sudo privileges to create an orphan
+token for itself. This required fabio to have more privileges than it needs
+and it also prevented revoking the fabio token if the parent token was revoked.
+Therefore, supplying a token with root and/or sudo privileges is now deprecated
+and will be removed in a later release.
+
+**fabio versions > 1.2.1** will no longer attempt to create a token itself and
+instead solely rely on the provided token. The provided token can be an orphan
+and should be renewable for the duration fabio is expected to run. It is
+recommended not to set the `explicit_max_ttl` unless fabio is restarted
+before that time expires.
+
+fabio needs the following policies set on the path where the
+certificates are stored, for example:
+
+      path "secret/fabio/cert" {
+        capabilities = ["list"]
+      }
+
+      path "secret/fabio/cert/*" {
+        capabilities = ["read"]
+      }
+
 ##### Example
 
     cs=<name>;type=vault;cert=secret/fabio/certs
