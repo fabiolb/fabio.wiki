@@ -9,6 +9,11 @@ fabio has support for dynamic certificate stores which allow you to store certif
 
 See [Certificate Stores](./Certificate-Stores) for more detail.
 
+## Circonus Support
+##### > 1.2.1  (⭐️ new feature)
+
+fabio collects metrics per route and service instance as well as running totals to avoid computing large amounts of metrics. The metrics can be send to [Circonus](http://www.circonus.com), Graphite, StatsD or stdout. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
+
 ## Docker Support
 ##### 1.0.0
 
@@ -72,9 +77,7 @@ fabio supports a graceful shutdown timeout during which new requests will receiv
 ## Graphite Support
 ##### 1.0.0
 
-fabio collects metrics per route and service instance as well as running totals to avoid computing large amounts of metrics. The metrics can be send to a Graphite server or stdout. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
-
-Other metrics backends can be added as long as they are supported by the [github.com/rcrowley/go-metrics](https://github.com/rcrowley/go-metrics) library.
+fabio collects metrics per route and service instance as well as running totals to avoid computing large amounts of metrics. The metrics can be send to [Circonus](http://www.circonus.com), Graphite, StatsD or stdout. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
 
 ## HTTP Header Support
 ##### 1.1.3
@@ -141,6 +144,11 @@ $ curl -v -H 'Trace: abc' -H 'Host: foo.com' 'http://localhost:9999/bar/baz'
 2015/09/28 21:56:26 [TRACE] abc Match foo.com/
 2015/09/28 22:01:34 [TRACE] abc Routing to http://1.2.3.4:8080/
 ```
+
+## StatsD Support
+##### 1.2.1  (⭐️ new feature)
+
+fabio collects metrics per route and service instance as well as running totals to avoid computing large amounts of metrics. The metrics can be send to [Circonus](http://www.circonus.com), Graphite, StatsD or stdout. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
 
 ## Websocket Support
 ##### 1.0.5
