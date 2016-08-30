@@ -12,6 +12,7 @@
 + [Features](./Features)
    * [Certificate Stores](./Features#certificate-stores) ⭐️
    * [Circonus Support](./Features#metrics-support)
+   * [DataDog Support](./Features#metrics-support)
    * [Docker Support](./Features#docker-support)
    * [Dynamic Reloading](./Features#dynamic-reloading)
    * [Graceful Shutdown](./Features#graceful-shutdown)
