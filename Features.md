@@ -79,7 +79,7 @@ fabio collects metrics per route and service instance as well as running totals 
 
 In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forwarded-For`, `X-Forwarded-Port` and `X-Forwarded-Proto` headers are added to HTTP(S) and Websocket requests. Custom headers for the ip address and protocol can be configured with the `proxy.header.clientip`, `proxy.header.tls` and `proxy.header.tls.value` options.
 
-## Metrics Support for Circonus, Graphite and StatsD
+## Metrics Support
 ##### 1.0.0 (Graphite), 1.2.1 (StatsD), >1.2.1 (Circonus)
 
 fabio collects metrics per route and service instance as well as running totals to avoid computing large amounts of metrics. The metrics can be send to [Circonus](http://www.circonus.com), Graphite, StatsD or stdout. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
