@@ -86,11 +86,37 @@ fabio transparently supports the HA Proxy [PROXY protocol](http://www.haproxy.or
 and others to transmit the remote address and port of the client without using headers.
 
 ## SSE - Server-Sent Events
-##### master (⭐️ new feature)
+##### 1.3 (⭐️ new feature)
 
 fabio detects [SSE](http://www.w3.org/TR/eventsource/) connections if the `Accept` header is set to 
 `text/event-stream` and enables automatic flushing of the response buffer to forward data to the client. 
 The default is set to `1s` and can be configured with the `proxy.flushinterval` parameter.
+
+## TCP+SNI Proxy Support
+##### 1.3 (⭐️ new feature)
+
+fabio can run a transparent TCP proxy with SNI support which can forward any TLS connection 
+**without re-encrypting the traffic**. fabio captures the `ClientHello` packet which is the 
+first packet of the TLS handshake and extracts the server name from the SNI extension and 
+uses it for finding the upstream server to forward the connection to. It then replays the 
+`ClientHello` packet and then transparently forwards all traffic between client and server
+as a byte stream.
+
+To enable this feature configure a listener as follows:
+
+```
+fabio -proxy.addr=':443;proto=tcp+sni'
+```
+
+and register your services in [Consul](https://consul.io/) with a `urlprefix-` tag that 
+matches the host from the SNI extension. If your server responds to `https://foo.com/...` 
+then you should register a `urlprefix-foo.com/` tag for this service. Note that the tag 
+should only contain  `<host>/` since path-based routing is not possible with this approach.
+
+This feature is considered **EXPERIMENTAL** since the implementation works but needs more
+production testing. For example, it is currently not possible to configure read/write 
+timeouts on these connections and it is likely that other edge cases will be discovered 
+over time before the implementation matures.
 
 ## Traffic Shaping
 ##### 1.0.0
