@@ -24,6 +24,7 @@
    * [Request Tracing](./Features#request-tracing)
    * [SSE Support](./Features#sse---server-sent-events) ⭐️
    * [StatsD Support](./Features#metrics-support)
+   * [TCP+SNI Support](./Features#tcp+sni-support) ⭐️
    * [Traffic Shaping](./Features#traffic-shaping)
    * [Websockets](./Features#websocket-support)
    * [Web UI](./Features#web-ui)
