@@ -1,10 +1,6 @@
-# Verifying Releases
-
 fabio releases can be verified with the GPG key below. You can 
-also download it from most key servers with the ID 
+also download it from most key servers using the ID 
 [`D8B19A29317E92E470D7CD67021E03CADDA53977`](http://pgp.key-server.io/search/0xD8B19A29317E92E470D7CD67021E03CADDA53977)
-
-or import the key from the text below.
 
 ```
 -----BEGIN PGP PUBLIC KEY BLOCK-----
