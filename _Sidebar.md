@@ -3,6 +3,7 @@
 + [Home](.)
 + [Quickstart](./Quickstart)
 + [Installation](./Installation)
++ [Verifying Releases](./Verifying+Releases)
 + [Configuration](./Configuration)
 + [Deployment](./Deployment)
    * [Direct](./Deployment#direct)
