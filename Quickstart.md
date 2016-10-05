@@ -21,7 +21,7 @@ This is how you use fabio in your setup:
    Watch the log output how fabio picks up the route to your service.
    Try starting/stopping your service to see how the routing table changes instantly.
    
-   Check [Docker Support](../Features#docker-support) to see how to run fabio inside a docker container.
+   Check [Docker Support](./Features#docker-support) to see how to run fabio inside a docker container.
 
 5. Send all your HTTP traffic to fabio on port `9999`
 
@@ -39,9 +39,9 @@ and access the server direct and via fabio
 fabio can terminate TLS connections and handle client certificate authentication. 
 Check the documentation on [Certificate Stores](../Certificate-Stores) for details.
 
-Check the [Debugging](../Features#request-debugging) section to test how fabio routes requests.
+Check the [Debugging](./Features#request-debugging) section to test how fabio routes requests.
 
-Check the [Features](../Features) page for a full list of features. 
+Check the [Features](./Features) page for a full list of features. 
 
 Check out [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) for a full list of config options.
 
