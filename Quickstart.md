@@ -20,6 +20,8 @@ This is how you use fabio in your setup:
 4. Start fabio without a config file (assuming a running consul agent on `localhost:8500`)
    Watch the log output how fabio picks up the route to your service.
    Try starting/stopping your service to see how the routing table changes instantly.
+   
+   Check [Docker Support](../Features#docker-support) to see how to run fabio inside a docker container.
 
 5. Send all your HTTP traffic to fabio on port `9999`
 
