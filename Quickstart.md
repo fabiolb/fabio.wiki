@@ -37,6 +37,14 @@ and access the server direct and via fabio
     curl 127.0.0.1:9999/foo   # via fabio
 
 fabio can terminate TLS connections and handle client certificate authentication. 
-Check the documentation on [Certificate Stores](./Certificate-Stores) for details.
+Check the documentation on [Certificate Stores](../Certificate-Stores) for details.
 
-To test how fabio routes requests check the [Debugging](./Features#request-debugging) section.
+Check the [Debugging](../Features#request-debugging) section to test how fabio routes requests.
+
+Check the [Features](../Features) page for a full list of features. 
+
+Check out [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) for a full list of config options.
+
+Last but not least have fun :)
+
+Frank
