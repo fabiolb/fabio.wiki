@@ -24,9 +24,9 @@
    * [PROXY Protocol](./Features#proxy-protocol-support)
    * [Request Debugging](./Features#request-debugging)
    * [Request Tracing](./Features#request-tracing)
-   * [SSE Support](./Features#sse---server-sent-events)
+   * [SSE Support](./Features#sse---server-sent-events) ⭐️
    * [StatsD Support](./Features#metrics-support)
-   * [TCP+SNI Support](./Features#tcpsni-proxy-support)
+   * [TCP+SNI Support](./Features#tcpsni-proxy-support) ⭐️
    * [Traffic Shaping](./Features#traffic-shaping)
    * [Websockets](./Features#websocket-support)
    * [Web UI](./Features#web-ui)
