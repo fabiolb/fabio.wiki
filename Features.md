@@ -10,7 +10,7 @@ fabio has support for dynamic certificate stores which allow you to store certif
 See [Certificate Stores](./Certificate-Stores) for more detail.
 
 ## Compression
-##### 1.3.4
+##### 1.3.4 (⭐️ new feature)
 
 To enable dynamic compression of responses when the client sets the `Accept-Encoding: gzip` header configure the `proxy.gzip.contenttype` property with a regular expression of the content types for which compression should be
 enabled.
