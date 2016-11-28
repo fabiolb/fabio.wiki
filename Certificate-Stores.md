@@ -186,7 +186,7 @@ All certificate stores support the following options:
      proxy.cs = cs=some-name;type=file;cert=p/a-cert.pem;key=p/a-key.pem
 
      # path based certificate source
-     proxy.cs = cs=some-name;type=path;path=path/to/certs
+     proxy.cs = cs=some-name;type=path;cert=path/to/certs
 
      # HTTP certificate source
      proxy.cs = cs=some-name;type=http;cert=https://user:pass@host:port/path/to/certs
@@ -198,8 +198,8 @@ All certificate stores support the following options:
      proxy.cs = cs=some-name;type=vault;cert=secret/fabio/certs
 
      # Multiple certificate sources
-     proxy.cs = cs=srcA;type=path;path=path/to/certs,\
+     proxy.cs = cs=srcA;type=path;cert=path/to/certs,\
                 cs=srcB;type=http;cert=https://user:pass@host:port/path/to/certs
 
      # path based certificate source for AWS Api Gateway
-     proxy.cs = cs=some-name;type=path;path=path/to/certs;clientca=path/to/clientcas;caupgcn=ApiGateway
+     proxy.cs = cs=some-name;type=path;cert=path/to/certs;clientca=path/to/clientcas;caupgcn=ApiGateway
