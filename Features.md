@@ -85,6 +85,11 @@ In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forward
 
 fabio collects metrics per route and service instance as well as running totals to avoid computing large amounts of metrics. The metrics can be send to [Circonus](http://www.circonus.com), [Graphite](https://graphiteapp.org), [StatsD](https://github.com/etsy/statsd), [DataDog](https://www.datadoghq.com) (via statsd) or stdout. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
 
+## Path Stripping
+##### master (⭐️ new feature)
+
+fabio supports stripping a path from the incoming request. If you want to forward `http://host/foo/bar` as `http://host/bar` you can add a `strip=/foo` option to the route options like `urlprefix-/foo/bar opts "strip=/foo"`
+
 ## PROXY Protocol Support
 ##### 1.1.3
 
