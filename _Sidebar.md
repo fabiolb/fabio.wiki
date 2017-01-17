@@ -21,6 +21,7 @@
    * [Graphite Support](./Features#metrics-support)
    * [HTTP Header](./Features#http-header-support)
    * [Metrics Support](./Features#metrics-support)
+   * [Path Stripping](./Features#path-stripping)
    * [PROXY Protocol](./Features#proxy-protocol-support)
    * [Request Debugging](./Features#request-debugging)
    * [Request Tracing](./Features#request-tracing)
