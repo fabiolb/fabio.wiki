@@ -5,9 +5,7 @@ service deployment additional routing commands can be stored manually in the
 consul KV store which get appended to the automatically generated routing
 table. This allows fine-tuning and fixing of problems without a deployment.
 
-The [Traffic Shaping](./Traffic-Shaping) commands are also stored in the KV
-store.
-
+The routing commands are also stored in the KV store.
 
 ### Config Language
 The routing table is configured with the following commands:
