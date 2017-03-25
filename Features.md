@@ -10,7 +10,7 @@ fabio has support for dynamic certificate stores which allow you to store certif
 See [Certificate Stores](./Certificate-Stores) for more detail.
 
 ## Compression
-##### 1.3.4 (⭐️ new feature)
+##### 1.3.4
 
 To enable dynamic compression of responses when the client sets the `Accept-Encoding: gzip` header configure the `proxy.gzip.contenttype` property with a regular expression of the content types for which compression should be
 enabled.
@@ -86,7 +86,7 @@ In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forward
 fabio collects metrics per route and service instance as well as running totals to avoid computing large amounts of metrics. The metrics can be send to [Circonus](http://www.circonus.com), [Graphite](https://graphiteapp.org), [StatsD](https://github.com/etsy/statsd), [DataDog](https://www.datadoghq.com) (via statsd) or stdout. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
 
 ## Path Stripping
-##### master (⭐️ new feature)
+##### 1.3.7
 
 fabio supports stripping a path from the incoming request. If you want to forward `http://host/foo/bar` as `http://host/bar` you can add a `strip=/foo` option to the route options as `urlprefix-/foo/bar opts "strip=/foo"`, or by tagging with `urlprefix-/foo/bar strip=/foo`.
 
@@ -97,14 +97,30 @@ fabio transparently supports the HA Proxy [PROXY protocol](http://www.haproxy.or
 and others to transmit the remote address and port of the client without using headers.
 
 ## SSE - Server-Sent Events
-##### 1.3 (⭐️ new feature)
+##### 1.3
 
 fabio detects [SSE](http://www.w3.org/TR/eventsource/) connections if the `Accept` header is set to 
 `text/event-stream` and enables automatic flushing of the response buffer to forward data to the client. 
 The default is set to `1s` and can be configured with the `proxy.flushinterval` parameter.
 
+## TCP Proxy Support
+##### 1.4 (⭐️ new feature)
+
+fabio can run a transparent TCP proxy which dynamically forwards an incoming connection on a given port
+to services which advertise that port. To use TCP proxy support the service needs to advertise `urlprefix-:1234 proto=tcp` in Consul. In addition, fabio needs to be configured to listen on that port:
+
+```
+fabio -proxy.addr ':1234;proto=tcp'
+```
+
+TCP proxy support can be combined with [Certificate Stores](#certificate-stores) to provide TLS termination on fabio.
+
+```
+fabio -proxy.cs 'cs=ssl;type=path;path=/etc/ssl' -proxy.addr ':1234;proto=tcp;cs=ssl'
+```
+
 ## TCP+SNI Proxy Support
-##### 1.3 (⭐️ new feature)
+##### 1.3
 
 fabio can run a transparent TCP proxy with SNI support which can forward any TLS connection 
 **without re-encrypting the traffic**. fabio captures the `ClientHello` packet which is the 
@@ -123,11 +139,6 @@ and register your services in [Consul](https://consul.io/) with a `urlprefix-` t
 matches the host from the SNI extension. If your server responds to `https://foo.com/...` 
 then you should register a `urlprefix-foo.com/` tag for this service. Note that the tag 
 should only contain  `<host>/` since path-based routing is not possible with this approach.
-
-This feature is considered **EXPERIMENTAL** since the implementation works but needs more
-production testing. For example, it is currently not possible to configure read/write 
-timeouts on these connections and it is likely that other edge cases will be discovered 
-over time before the implementation matures.
 
 ## Traffic Shaping
 ##### 1.0.0
