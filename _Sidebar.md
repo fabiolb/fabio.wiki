@@ -12,7 +12,7 @@
    * [Amazon API Gateway](./Deployment#amazon-api-gateway)
 + [Features](./Features)
    * [Certificate Stores](./Features#certificate-stores)
-   * [Compression](./Features#compression) ⭐️
+   * [Compression](./Features#compression)
    * [Circonus Support](./Features#metrics-support)
    * [DataDog Support](./Features#metrics-support)
    * [Docker Support](./Features#docker-support)
@@ -21,13 +21,14 @@
    * [Graphite Support](./Features#metrics-support)
    * [HTTP Header](./Features#http-header-support)
    * [Metrics Support](./Features#metrics-support)
-   * [Path Stripping](./Features#path-stripping) ⭐️
+   * [Path Stripping](./Features#path-stripping)
    * [PROXY Protocol](./Features#proxy-protocol-support)
    * [Request Debugging](./Features#request-debugging)
    * [Request Tracing](./Features#request-tracing)
-   * [SSE Support](./Features#sse---server-sent-events) ⭐️
+   * [SSE Support](./Features#sse---server-sent-events)
    * [StatsD Support](./Features#metrics-support)
-   * [TCP+SNI Support](./Features#tcpsni-proxy-support) ⭐️
+   * [TCP Proxy](./Features#tcp-proxy-support) ⭐️
+   * [TCP+SNI Support](./Features#tcpsni-proxy-support)
    * [Traffic Shaping](./Features#traffic-shaping)
    * [Websockets](./Features#websocket-support)
    * [Web UI](./Features#web-ui)
