@@ -11,6 +11,7 @@
    * [Amazon ELB](./Deployment#amazon-elb)
    * [Amazon API Gateway](./Deployment#amazon-api-gateway)
 + [Features](./Features)
+   * [Access Logging](./Features#access-logging) ⭐️
    * [Certificate Stores](./Features#certificate-stores)
    * [Compression](./Features#compression)
    * [Circonus Support](./Features#metrics-support)
