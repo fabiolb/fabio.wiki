@@ -2,6 +2,13 @@ The following list provides a list of features supported by fabio.
 
 Check out [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) for a full list of config options.
 
+## Access Logging
+##### 1.4.1
+
+fabio has support for writing access logs for HTTP requests. By default, access logs are disabled. To enable them set `log.access.target=stdout`. This will write access logs in the [Common Log Format](https://en.wikipedia.org/wiki/Common_Log_Format) to stdout. The standard fabio logs are still written to stderr.
+
+The log format can be controlled with the `log.access.format` parameter which is either `common`, `combined` - which outputs the [Combined Log Format](https://httpd.apache.org/docs/1.3/logs.html#combined) - or a custom format string which is fully described in [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties#L374-L421).
+
 ## Certificate Stores
 ##### 1.2
 
