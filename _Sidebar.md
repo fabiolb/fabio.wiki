@@ -21,7 +21,7 @@
    * [Graceful Shutdown](./Features#graceful-shutdown)
    * [Graphite Support](./Features#metrics-support)
    * [HTTP Header](./Features#http-header-support)
-   * [HTTPS Upstream Support](./Features#https-upstream-support)
+   * [HTTPS Upstream](./Features#https-upstream-support)
    * [Metrics Support](./Features#metrics-support)
    * [Path Stripping](./Features#path-stripping)
    * [PROXY Protocol](./Features#proxy-protocol-support)
