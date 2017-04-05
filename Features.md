@@ -82,6 +82,11 @@ fabio watches services in consul and reloads its configuration on every change w
 
 fabio supports a graceful shutdown timeout during which new requests will receive a `503 Service Unavailable` response while the active requests can complete. See the `proxy.shutdownwait` option in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
 
+## HTTP Header Support
+##### 1.1.3
+
+In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forwarded-For`, `X-Forwarded-Port` and `X-Forwarded-Proto` headers are added to HTTP(S) and Websocket requests. Custom headers for the ip address and protocol can be configured with the `proxy.header.clientip`, `proxy.header.tls` and `proxy.header.tls.value` options.
+
 ## HTTPS Upstream Support
 ##### 1.4.2 (master)
 
@@ -91,11 +96,6 @@ To support HTTPS upstream servers add the `proto=https` option to the `urlprefix
 urlprefix-/foo proto=https
 urlprefix-/foo proto=https tlsskipverify=true
 ```
-
-## HTTP Header Support
-##### 1.1.3
-
-In addition, to injecting the `Forwarded` and `X-Real-Ip` headers the `X-Forwarded-For`, `X-Forwarded-Port` and `X-Forwarded-Proto` headers are added to HTTP(S) and Websocket requests. Custom headers for the ip address and protocol can be configured with the `proxy.header.clientip`, `proxy.header.tls` and `proxy.header.tls.value` options.
 
 ## Metrics Support
 ##### 1.0.0 (Graphite), 1.2.1 (StatsD/DataDog), >1.2.1 (Circonus)
