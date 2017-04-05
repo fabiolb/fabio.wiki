@@ -82,6 +82,16 @@ fabio watches services in consul and reloads its configuration on every change w
 
 fabio supports a graceful shutdown timeout during which new requests will receive a `503 Service Unavailable` response while the active requests can complete. See the `proxy.shutdownwait` option in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
 
+## HTTPS Upstream Support
+##### 1.4.2 (master)
+
+To support HTTPS upstream servers add the `proto=https` option to the `urlprefix-` tag. The current implementation requires that upstream certificates need to be in the system root CA list. To disable certificate validation for a target set the `tlsskipverify=true` option. 
+
+```
+urlprefix-/foo proto=https
+urlprefix-/foo proto=https tlsskipverify=true
+```
+
 ## HTTP Header Support
 ##### 1.1.3
 
