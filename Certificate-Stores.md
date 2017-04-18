@@ -136,7 +136,7 @@ The `refresh` option can be set to specify the refresh interval for the TLS
 certificates. Client authentication certificates cannot be refreshed since
 Go does not provide a mechanism for that yet.
 
-Certificate has to be stored in value. That means you have to write into a secret key *cert* and *key* field.
+Certificate has to be stored in value. It means you have to write your cert into a *cert* and *key* fields of secret, that has to be your domain name.
 Example:
 ```
 vault write secret/fabio/certs/www.domain.com cert=@cert.pem key=@key.pem
