@@ -136,6 +136,12 @@ The `refresh` option can be set to specify the refresh interval for the TLS
 certificates. Client authentication certificates cannot be refreshed since
 Go does not provide a mechanism for that yet.
 
+Certificate has to be stored in value. That means you have to write into a secret key *cert* and *key* field.
+Example:
+```
+vault write secret/fabio/certs/www.domain.com cert=@cert.pem key=@key.pem
+```
+
 The path to vault must be provided in the `VAULT_ADDR` environment
 variable. The token must be provided in the `VAULT_TOKEN` environment
 variable.
