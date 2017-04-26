@@ -11,11 +11,22 @@ This is how you use fabio in your setup:
 
 3. Register one `urlprefix-` tag per `host/path` prefix it serves, e.g.:
 
-   * `urlprefix-/css`
-   * `urlprefix-i.com/static`
-   * `urlprefix-mysite.com/`
+```
+# HTTP/S examples
+urlprefix-/css                                     # path route
+urlprefix-i.com/static                             # host specific path route
+urlprefix-mysite.com/                              # host specific catch all route
+urlprefix-/foo/bar strip=/foo                      # path stripping (forward '/bar' to upstream)
+urlprefix-/foo/bar proto=https                     # HTTPS upstream
+urlprefix-/foo/bar proto=https tlsskipverify=true  # HTTPS upstream and self-signed cert
+
+# TCP examples
+urlprefix-:3306 proto=tcp                          # route external port 3306
+```
 
    Make sure the prefix contains **at least one slash** (`/`).
+
+   See the full list of options in the [Documentation](./Routing#config-language).
 
 4. Start fabio without a config file (assuming a running consul agent on `localhost:8500`)
    Watch the log output how fabio picks up the route to your service.
