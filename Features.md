@@ -105,7 +105,7 @@ fabio collects metrics per route and service instance as well as running totals 
 ## Path Stripping
 ##### 1.3.7
 
-fabio supports stripping a path from the incoming request. If you want to forward `http://host/foo/bar` as `http://host/bar` you can add a `strip=/foo` option to the route options as `urlprefix-/foo/bar opts "strip=/foo"`, or by tagging with `urlprefix-/foo/bar strip=/foo`.
+fabio supports stripping a path from the incoming request. If you want to forward `http://host/foo/bar` as `http://host/bar` you can add a `strip=/foo` option to the route options as `urlprefix-/foo/bar strip=/foo`.
 
 ## PROXY Protocol Support
 ##### 1.1.3
