@@ -11,26 +11,23 @@ The routing commands are also stored in the KV store.
 The routing table is configured with the following commands:
 
 ```
-route add <svc> <src> <dst> weight <w> tags "<t1>,<t2>,..."
-  - Add route for service svc from src to dst and assign weight and tags
+route add <svc> <src> <dst>[ weight <w>][ tags "<t1>,<t2>,..."][ opts "k1=v1 k2=v2 ..."]
+  - Add route for service svc from src to dst with optional weight, tags and options.
+    Valid options are:
 
-route add <svc> <src> <dst> weight <w>
-  - Add route for service svc from src to dst and assign weight
+	  strip=/path        : forward '/path/to/file' as '/to/file'
+	  proto=tcp          : upstream service is TCP, dst is ':port'
+	  proto=https        : upstream service is HTTPS
+	  tlsskipverify=true : disable TLS cert validation for HTTPS upstream
 
-route add <svc> <src> <dst> tags "<t1>,<t2>,..."
-  - Add route for service svc from src to dst and assign tags
+route del <svc>[ <src>[ <dst>]]
+  - Remove route matching svc, src and/or dst
 
-route add <svc> <src> <dst>
-  - Add route for service svc from src to dst
+route del <svc> tags "<t1>,<t2>,..."
+  - Remove all routes of service matching svc and tags
 
-route del <svc> <src> <dst>
-  - Remove route matching svc, src and dst
-
-route del <svc> <src>
-  - Remove all routes of services matching svc and src
-
-route del <svc>
-  - Remove all routes of service matching svc
+route del tags "<t1>,<t2>,..."
+  - Remove all routes matching tags
 
 route weight <svc> <src> weight <w> tags "<t1>,<t2>,..."
   - Route w% of traffic to all services matching svc, src and tags
@@ -49,8 +46,7 @@ route weight service host/path weight w tags "tag1,tag2"
     w > 0: route will receive n% of traffic. If sum(w) > 1 then w is normalized.
     sum(w) >= 1: only matching services will receive traffic
 
-    Note that the total sum of traffic sent to all matching routes is w%.
-
+   Note that the total sum of traffic sent to all matching routes is w%.
 ```
 
 The order of commands matters but routes are always ordered from most to least
