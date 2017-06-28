@@ -152,6 +152,12 @@ To enable this feature configure a listener as follows:
 fabio -proxy.addr=':443;proto=tcp+sni'
 ```
 
+to listen to more than 1 port separate with comma's (like if you want to do tcp and http listening):
+```
+fabio -proxy.addr ':9999,:19587;proto=tcp
+```
+This will do normal fabio http(s) routing on port 9999 and TCP proxy on port 19587.
+
 and register your services in [Consul](https://consul.io/) with a `urlprefix-` tag that 
 matches the host from the SNI extension. If your server responds to `https://foo.com/...` 
 then you should register a `urlprefix-foo.com/` tag for this service. Note that the tag 
