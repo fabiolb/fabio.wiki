@@ -161,7 +161,13 @@ before that time expires.
 fabio needs the following policies set on the path where the
 certificates are stored, for example:
 
+      # For Vault < 0.7
       path "secret/fabio/cert" {
+        capabilities = ["list"]
+      }
+
+      # For Vault >= 0.7; not the trailing slash
+      path "secret/fabio/cert/" {
         capabilities = ["list"]
       }
 
