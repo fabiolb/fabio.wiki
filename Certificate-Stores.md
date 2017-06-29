@@ -166,7 +166,7 @@ certificates are stored, for example:
         capabilities = ["list"]
       }
 
-      # For Vault >= 0.7; not the trailing slash
+      # For Vault >= 0.7; note the trailing slash
       path "secret/fabio/cert/" {
         capabilities = ["list"]
       }
