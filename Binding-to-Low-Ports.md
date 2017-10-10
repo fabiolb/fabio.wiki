@@ -23,8 +23,8 @@ LimitMEMLOCK=infinity
 LimitNOFILE=65535
 Type=simple
 # unprivileged uid and gid
-User=fabio
-Group=fabio
+User=fabio_user
+Group=fabio_group
 WorkingDirectory=/
 ExecStart=/path/to/fabio -cfg /path/to/fabio.conf
 Restart=always
@@ -87,9 +87,39 @@ $ sysctl net.inet.ip.portrange.reservedhigh=79
 # add to /etc/sysctl.conf to make this permament
 ```
 
-## macOS
+## macOS (needs review by SME)
 
-Use `launchd`
+Use `launchd` to launch fabio by creating a service plist and using launchctl to run it:
+
+`$sudo launchctl load -w /path/to/fabio.plist`
+
+Example plist XML (needs reviewing):
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist
+  PUBLIC '-//Apple//DTD PLIST 1.0//EN'
+  'http://www.apple.com/DTDs/PropertyList-1.0.dtd'>
+<plist version="1.0">
+	<dict>
+		<key>Label</key>
+		<string>com.github.fabiolb.fabio</string>
+		<key>Program</key>
+		<string>fabio</string>
+		<key>Sockets</key>
+		<dict>
+			<key>Listeners</key>
+			<dict>
+				<key>SockServiceName</key>
+				<string>80</string>
+				<key>SockType</key>
+				<string>stream</string>
+				<key>SockFamily</key>
+				<string>IPv4</string>
+			</dict>
+		</dict>
+	</dict>
+</plist>
+```
 
 ## Windows
 
