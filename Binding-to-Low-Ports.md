@@ -38,6 +38,7 @@ ProtectSystem=full
 ProtectHome=yes
 # to be able to bind port < 1024
 AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
 # only ipv4, ipv6, unix socket and netlink networking is possible
 # netlink is necessary so that fabio can list available IPs on startup
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
