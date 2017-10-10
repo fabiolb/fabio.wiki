@@ -58,7 +58,7 @@ fabio_user::::type=normal;defaultpriv=basic,net_privaddr
 ##### Provide privilege to fabio process (syntax needs review)
 
 ```shell
-$ /usr/sbin/ppriv -s LI+NET_PRIVADDR -e fabio
+$ /usr/sbin/ppriv -s PELI+NET_PRIVADDR -e fabio
 ```
 
 ## OpenBSD/FreeBSD/NetBSD
