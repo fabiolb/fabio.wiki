@@ -255,6 +255,13 @@ $ curl -v -H 'Trace: abc' -H 'Host: foo.com' 'http://localhost:9999/bar/baz'
 2015/09/28 22:01:34 [TRACE] abc Routing to http://1.2.3.4:8080/
 ```
 
+## Vault Integration
+##### 1.2, 1.6.0
+
+fabio can use [Vault](https://vaultproject.io) as a secure key/value store to store certificates.
+As of 1.6.0 fabio can use the PKI support of Vault to generate TLS certificates on demand.
+See [fabio.properties](https://github.com/fabiolb/fabio/blob/master/fabio.properties) for details.
+
 ## Websocket Support
 ##### 1.0.5
 
