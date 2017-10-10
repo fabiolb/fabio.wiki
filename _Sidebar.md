@@ -5,6 +5,7 @@
 + [Installation](./Installation)
 + [Verifying Releases](./Verifying+Releases)
 + [Configuration](./Configuration)
++ [Binding to low ports](./Binding-to-Low-Ports)
 + [Deployment](./Deployment)
    * [Direct](./Deployment#direct)
    * [Behind existing LB](./Deployment#behind-an-existing-lbgateway)
