@@ -102,6 +102,30 @@ urlprefix-/foo proto=https tlsskipverify=true
 
 fabio collects metrics per route and service instance as well as running totals to avoid computing large amounts of metrics. The metrics can be send to [Circonus](http://www.circonus.com), [Graphite](https://graphiteapp.org), [StatsD](https://github.com/etsy/statsd), [DataDog](https://www.datadoghq.com) (via statsd) or stdout. See the `metrics.*` options in the [fabio.properties](https://github.com/eBay/fabio/blob/master/fabio.properties) file.
 
+Fabio reports the following metrics:
+
+Name                               | Type     | Description
+---------------------------------- | -------- | -------------
+`{svc}.{domain}.{path}.{addr}.rx`  | timer    | Number of bytes received by fabion for TCP target
+`{svc}.{domain}.{path}.{addr}.tx`  | timer    | Number of bytes transmitted by fabio for TCP target
+`{svc}.{domain}.{path}.{addr}`     | timer    | Average response time for a route
+`http.status.code.{stauts_code}`   | timer    | Average response time for all HTTP(S) requests per status code
+`notfound`                         | counter  | Number of failed HTTP route lookups
+`requests`                         | timer    | Average response time for all HTTP(S) requests
+`tcp.conn`                         | counter  | Number of established TCP proxy connections
+`tcp.connfail`                     | counter  | Number of TCP upstream connection failures
+`tcp.noroute`                      | counter  | Number of failed TCP upstream route lookups
+`tcp_sni.conn`                     | counter  | Number of established TCP+SNI proxy connections
+`tcp_sni.connfail`                 | counter  | Number of failed TCP+SNI proxy connections
+`tcp_sni.noroute`                  | counter  | Number of failed TCP+SNI upstream route lookups
+`ws.conn`                          | gauge    | Number of actively open websocket connections
+
+```
+timer:   counts events and pre-aggregates histogram (percentiles, throughput, mean, ...)
+counter: counts events
+gauge:   current value
+```
+
 ## Path Stripping
 ##### 1.3.7
 
