@@ -32,6 +32,7 @@
    * [TCP Proxy](./Features#tcp-proxy-support) ⭐️
    * [TCP+SNI Support](./Features#tcpsni-proxy-support)
    * [Traffic Shaping](./Features#traffic-shaping)
+   * [Vault Integration](./Features#vault-integration)
    * [Websockets](./Features#websocket-support)
    * [Web UI](./Features#web-ui)
 + [Performance](./Performance)
