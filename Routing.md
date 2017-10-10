@@ -10,44 +10,53 @@ The routing commands are also stored in the KV store.
 ### Config Language
 The routing table is configured with the following commands:
 
-```
-route add <svc> <src> <dst>[ weight <w>][ tags "<t1>,<t2>,..."][ opts "k1=v1 k2=v2 ..."]
-  - Add route for service svc from src to dst with optional weight, tags and options.
-    Valid options are:
+#### `route add <svc> <src> <dst>[ weight <w>][ tags "<t1>,<t2>,..."][ opts "k1=v1 k2=v2 ..."]`
 
-	  strip=/path        : forward '/path/to/file' as '/to/file'
-	  proto=tcp          : upstream service is TCP, dst is ':port'
-	  proto=https        : upstream service is HTTPS
-	  tlsskipverify=true : disable TLS cert validation for HTTPS upstream
+Add route for service `svc` from `src` to `dst` with optional `weight`, `tags` and `options`.
+Valid options are:
 
-route del <svc>[ <src>[ <dst>]]
-  - Remove route matching svc, src and/or dst
+Option               | Description
+-------------------- | -----------
+`strip=/path`        | Forward `/path/to/file` as `/to/file`
+`proto=tcp`          | Upstream service is TCP, `dst` must be `:port`
+`proto=https`        | Upstream service is HTTPS
+`tlsskipverify=true` | Disable TLS cert validation for HTTPS upstream
+`host=name`          | Set the `Host` header to `name`. If `name == 'dst'` then the `Host` header will be set to the registered upstream host name
 
-route del <svc> tags "<t1>,<t2>,..."
-  - Remove all routes of service matching svc and tags
+#### `route del <svc>[ <src>[ <dst>]]`
 
-route del tags "<t1>,<t2>,..."
-  - Remove all routes matching tags
+Remove route matching `svc`, `src` and/or `dst`.
 
-route weight <svc> <src> weight <w> tags "<t1>,<t2>,..."
-  - Route w% of traffic to all services matching svc, src and tags
+#### `route del <svc> tags "<t1>,<t2>,..."`
 
-route weight <src> weight <w> tags "<t1>,<t2>,..."
-  - Route w% of traffic to all services matching src and tags
+Remove all routes of service matching `svc` and `tags`.
 
-route weight <svc> <src> weight <w>
-  - Route w% of traffic to all services matching svc and src
+#### `route del tags "<t1>,<t2>,..."`
 
-route weight service host/path weight w tags "tag1,tag2"
-  - Route w% of traffic to all services matching service, host/path and tags
+Remove all routes matching `tags`.
 
-    w is a float > 0 describing a percentage, e.g. 0.5 == 50%
-    w <= 0: means no fixed weighting. Traffic is evenly distributed
-    w > 0: route will receive n% of traffic. If sum(w) > 1 then w is normalized.
-    sum(w) >= 1: only matching services will receive traffic
+#### `route weight <svc> <src> weight <w> tags "<t1>,<t2>,..."`
 
-   Note that the total sum of traffic sent to all matching routes is w%.
-```
+Route `w`% of traffic to all services matching `svc`, `src` and `tags`.
+
+#### `route weight <src> weight <w> tags "<t1>,<t2>,..."`
+
+Route `w`% of traffic to all services matching `src` and `tags`.
+
+#### `route weight <svc> <src> weight <w>`
+
+Route `w`% of traffic to all services matching `svc` and `src`.
+
+#### `route weight service host/path weight w tags "tag1,tag2"`
+
+Route `w`% of traffic to all services matching `service`, `host/path` and `tags`.
+
+ * `w` is a float > 0 describing a percentage, e.g. 0.5 == 50%
+ * `w <= 0`: means no fixed weighting. Traffic is evenly distributed
+ * `w > 0`: route will receive n% of traffic. If sum(w) > 1 then w is normalized.
+ * `sum(w) >= 1`: only matching services will receive traffic
+
+Note that the total sum of traffic sent to all matching routes is `w`%.
 
 The order of commands matters but routes are always ordered from most to least
 specific by prefix length.
