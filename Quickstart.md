@@ -2,7 +2,7 @@ This is how you use fabio in your setup:
 
 1. Register your service in [consul](https://consul.io/).
 
-   Make sure that each instance registers with a **unique ServiceID**.
+   Make sure that each instance registers with a **unique ServiceID** and a service name **without spaces**.
 
 2. Register a **health check** in consul as described [here](https://consul.io/docs/agent/checks.html).
 
