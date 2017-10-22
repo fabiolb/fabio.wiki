@@ -10,7 +10,7 @@ The routing commands are also stored in the KV store.
 ### Config Language
 The routing table is configured with the following commands:
 
-#### `route add <svc> <src> <dst>[ weight <w>][ tags "<t1>,<t2>,..."][ opts "k1=v1 k2=v2 ..."]`
+##### `route add <svc> <src> <dst>[ weight <w>][ tags "<t1>,<t2>,..."][ opts "k1=v1 k2=v2 ..."]`
 
 Add route for service `svc` from `src` to `dst` with optional `weight`, `tags` and `options`.
 Valid options are:
@@ -23,31 +23,31 @@ Option               | Description
 `tlsskipverify=true` | Disable TLS cert validation for HTTPS upstream
 `host=name`          | Set the `Host` header to `name`. If `name == 'dst'` then the `Host` header will be set to the registered upstream host name
 
-#### `route del <svc>[ <src>[ <dst>]]`
+##### `route del <svc>[ <src>[ <dst>]]`
 
 Remove route matching `svc`, `src` and/or `dst`.
 
-#### `route del <svc> tags "<t1>,<t2>,..."`
+##### `route del <svc> tags "<t1>,<t2>,..."`
 
 Remove all routes of service matching `svc` and `tags`.
 
-#### `route del tags "<t1>,<t2>,..."`
+##### `route del tags "<t1>,<t2>,..."`
 
 Remove all routes matching `tags`.
 
-#### `route weight <svc> <src> weight <w> tags "<t1>,<t2>,..."`
+##### `route weight <svc> <src> weight <w> tags "<t1>,<t2>,..."`
 
 Route `w`% of traffic to all services matching `svc`, `src` and `tags`.
 
-#### `route weight <src> weight <w> tags "<t1>,<t2>,..."`
+##### `route weight <src> weight <w> tags "<t1>,<t2>,..."`
 
 Route `w`% of traffic to all services matching `src` and `tags`.
 
-#### `route weight <svc> <src> weight <w>`
+##### `route weight <svc> <src> weight <w>`
 
 Route `w`% of traffic to all services matching `svc` and `src`.
 
-#### `route weight service host/path weight w tags "tag1,tag2"`
+##### `route weight service host/path weight w tags "tag1,tag2"`
 
 Route `w`% of traffic to all services matching `service`, `host/path` and `tags`.
 
