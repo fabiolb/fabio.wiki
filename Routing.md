@@ -1,4 +1,4 @@
-### Manual overrides
+## Manual overrides
 
 Since an automatically generated routing table can only be changed with a
 service deployment additional routing commands can be stored manually in the
@@ -7,13 +7,21 @@ table. This allows fine-tuning and fixing of problems without a deployment.
 
 The routing commands are also stored in the KV store.
 
-### Config Language
-The routing table is configured with the following commands:
+## Config Language
 
-##### `route add <svc> <src> <dst>[ weight <w>][ tags "<t1>,<t2>,..."][ opts "k1=v1 k2=v2 ..."]`
+The routing table is configured with commands in the language specified below.
 
-Add route for service `svc` from `src` to `dst` with optional `weight`, `tags` and `options`.
-Valid options are:
+### Comments
+
+Blank lines and lines starting with `#` or `//` are ignored.
+
+### route add
+
+Add a route for a service `svc` for the `src` (e.g. `/path` or `:port`) to a `dst` (e.g. `URL` or `host:port`).
+
+`route add <svc> <src> <dst>[ weight <w>][ tags "<t1>,<t2>,..."][ opts "k1=v1 k2=v2 ..."]`
+
+#### Options
 
 Option               | Description
 -------------------- | -----------
@@ -23,33 +31,48 @@ Option               | Description
 `tlsskipverify=true` | Disable TLS cert validation for HTTPS upstream
 `host=name`          | Set the `Host` header to `name`. If `name == 'dst'` then the `Host` header will be set to the registered upstream host name
 
-##### `route del <svc>[ <src>[ <dst>]]`
+#### Example
 
-Remove route matching `svc`, `src` and/or `dst`.
+```
+# route traffic for product-svc to 1.2.3.4:8000 and :9000
+route add product-svc /product http://1.2.3.4:8000
+route add product-svc /product http://1.2.3.4:9000
+```
 
-##### `route del <svc> tags "<t1>,<t2>,..."`
+### route del
 
-Remove all routes of service matching `svc` and `tags`.
+Remove one or more routes which match the given criteria.
 
-##### `route del tags "<t1>,<t2>,..."`
+```
+route del <svc>[ <src>[ <dst>]]
+route del <svc> tags "<t1>,<t2>,..."
+route del tags "<t1>,<t2>,..."
+```
 
-Remove all routes matching `tags`.
+#### Example
 
-##### `route weight <svc> <src> weight <w> tags "<t1>,<t2>,..."`
+```
+# remove all routes for 'product-svc'
+route del product-svc
 
-Route `w`% of traffic to all services matching `svc`, `src` and `tags`.
+# remove all routes for 'product-svc' and /path
+route del product-svc /path
 
-##### `route weight <src> weight <w> tags "<t1>,<t2>,..."`
+# remove single route
+route del product-svc /path http://1.2.3.4:8000
 
-Route `w`% of traffic to all services matching `src` and `tags`.
+# remove all routes for 'product-svc' matching a tag
+route del product-svc tags "green"
 
-##### `route weight <svc> <src> weight <w>`
+# remove all routes matching a tag
+route del tags "yesterday"
+```
 
-Route `w`% of traffic to all services matching `svc` and `src`.
+### route weight
 
-##### `route weight service host/path weight w tags "tag1,tag2"`
+Directs a certain amount of traffic to instances matching certain criteria.
 
-Route `w`% of traffic to all services matching `service`, `host/path` and `tags`.
+The weight `w` is expressed as follows:
 
  * `w` is a float > 0 describing a percentage, e.g. 0.5 == 50%
  * `w <= 0`: means no fixed weighting. Traffic is evenly distributed
@@ -60,6 +83,27 @@ Note that the total sum of traffic sent to all matching routes is `w`%.
 
 The order of commands matters but routes are always ordered from most to least
 specific by prefix length.
+
+```
+route weight <svc> <src> weight <w> tags "<t1>,<t2>,..."
+route weight <src> weight <w> tags "<t1>,<t2>,..."
+route weight <svc> <src> weight <w>
+route weight service host/path weight w tags "tag1,tag2"
+```
+
+#### Example
+
+```
+# Route 5% of the traffic to product-svc:/path with tags "green"
+route weight product-svc /path weight .05 tags "green"
+
+# Route 5% of the traffic to '/path' to the Go implementation.
+# Route the rest (95%) to the other implementation
+route weight /path weight .05 tags "lang=go"
+
+# Route 5% of the traffice to '/path' on the product-svc-go
+route weight product-svc-go /path weight .05
+```
 
 ### Routing rules
 
@@ -74,7 +118,7 @@ match - just `/path` matches.
 The matching route determines the target URL depending on the configured
 strategy. `rnd` and `rr` are available with `rnd` being the default.
 
-### Example
+#### Example
 
 The auto-generated routing table is
 
