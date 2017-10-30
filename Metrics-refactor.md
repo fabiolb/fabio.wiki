@@ -1,5 +1,3 @@
-# Metrics
-
 This document describes the fabio metrics layer and documents the transition
 from the go-metrics based layer to a more flexible approach. Once that
 transition has been completed the documentation for the transition will be
