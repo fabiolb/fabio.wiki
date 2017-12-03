@@ -32,3 +32,15 @@ Once you are ready to send in a pull request, be sure to:
 * `go fmt` and `make test` your code
 * Squash your change into a single commit with the exception of additional libraries.
 * Write a good commit message.
+
+### Developing
+
+For newcomers to Go, you can't just git clone your forked repo and work from there, due to how Go's GOPATH works. Follow the following steps to easily get started.
+
+1. Fork this repository to you own
+2. Make sure you have [consul](https://www.consul.io/downloads.html) and [vault](https://www.vaultproject.io/downloads.html) installed in your `$PATH`
+2. `go get github.com/fabiolb/fabio`, change to the directory where the code was cloned (`$GOPATH/src/github.com/fabiolb/fabio`) and add your fork as remote: `git remote add myfork git@github.com:myfork/fabio.git`
+3. Hack away!
+4. `go fmt` and `make test` your code
+5. Commit your changes and *push to your own fork*: `git push myfork`
+6. Create a pull-request
