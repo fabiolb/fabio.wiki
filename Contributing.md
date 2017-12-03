@@ -37,7 +37,7 @@ Once you are ready to send in a pull request, be sure to:
 
 For newcomers to Go, you can't just git clone your forked repo and work from there, due to how Go's GOPATH works. Follow the following steps to easily get started.
 
-1. Fork this repository to you own
+1. Fork this repository to your own account (named "myfork" below)
 2. Make sure you have [consul](https://www.consul.io/downloads.html) and [vault](https://www.vaultproject.io/downloads.html) installed in your `$PATH`
 2. `go get github.com/fabiolb/fabio`, change to the directory where the code was cloned (`$GOPATH/src/github.com/fabiolb/fabio`) and add your fork as remote: `git remote add myfork git@github.com:myfork/fabio.git`
 3. Hack away!
