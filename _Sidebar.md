@@ -18,6 +18,7 @@
    * [Circonus Support](./Features#metrics-support)
    * [DataDog Support](./Features#metrics-support)
    * [Docker Support](./Features#docker-support)
+   * [Docker with Registrator](./Features#registrator)
    * [Dynamic Reloading](./Features#dynamic-reloading)
    * [Graceful Shutdown](./Features#graceful-shutdown)
    * [Graphite Support](./Features#metrics-support)
