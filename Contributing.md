@@ -25,7 +25,7 @@ Vendoring in version <git hash> of <pkgname>
 
 Once you are ready to send in a pull request, be sure to:
 
-* Sign the [CLA](https://cla-assistant.io/eBay/fabio)
+* Sign the [CLA](https://cla-assistant.io/fabiolb/fabio)
 * Provide test cases for the critical code which test correctness. If your code
   is in a performance critical path make sure you have performed some real world
   measurements to ensure that performance is not degregated.
