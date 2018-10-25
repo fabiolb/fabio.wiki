@@ -14,6 +14,7 @@
 1. Is there a [milestone](https://github.com/fabiolb/fabio/milestones/) for that release in github?
 1. Are all issues and pull requests which got merged associated with that milestone?
 1. Are all items of the milestone closed?
+1. Is the due date of the milestone set to the release date?
 1. Does `CHANGELOG.md` contain all changes from the milestone?
 
 ## Release
