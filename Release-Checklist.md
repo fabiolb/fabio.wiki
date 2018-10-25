@@ -1,5 +1,3 @@
-This is the process for releasing a version of fabio:
-
 ## Build env
 
 1. Is homebrew up-to-date? Run `brew update ; brew cleanup`
