@@ -1,0 +1,27 @@
+This is the process for releasing a version of fabio:
+
+## Build env
+
+1. Is homebrew up-to-date? Run `brew update ; brew cleanup`
+1. Is the latest consul and vault installed via homebrew? Check with `consul verson` and `vault version`.
+1. Is `goreleaser` installed? If not run `brew install goreleaser`.
+1. Is the `GITHUB_TOKEN` environment variable set with a valid github api token? (required for goreleaser)
+   If not, create one at https://github.com/settings/tokens
+1. Does https://github.com/magiconair/homebrew-core exist? (required for homebrew update)
+
+## Pre-flight
+
+1. Does the code build? Run `make` to check.
+1. Is [Codeship](https://app.codeship.com/projects/222209) green? <a href="https://app.codeship.com/projects/222209"><img alt="Codeship CI Status" src="https://img.shields.io/codeship/3e8307d0-2426-0135-1183-6e6f38f65fc4/master.svg?label=codeship&style=flat-square"></a>
+1. Is there a [milestone](https://github.com/fabiolb/fabio/milestones/) for that release in github?
+1. Are all issues and pull requests which got merged associated with that milestone?
+1. Are all items of the milestone closed?
+1. Does `CHANGELOG.md` contain all changes from the milestone?
+
+## Release
+
+1. Update `CHANGELOG.md` and update the `Unreleased` title to version and date of the release.
+1. Update `version` in `main.go` with the next version.
+1. Commit the `CHANGELOG.md` and `main.go` with message `Prepare release x.y.z`
+1. Run `make release` to tag the code, build the release for all supported platforms, package it with goreleaser and push it to homebrew and github with changelog.
+1. A browser window should open for the homebrew pull request. Mark all `[X]` checkboxes and submit.
