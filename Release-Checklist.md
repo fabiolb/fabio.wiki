@@ -20,6 +20,6 @@
 
 1. Update `CHANGELOG.md` and update the `Unreleased` title to version and date of the release.
 1. Update `version` in `main.go` with the next version.
-1. Commit the `CHANGELOG.md` and `main.go` with message `Prepare release x.y.z`
+1. Commit the `CHANGELOG.md` and `main.go` with message `Prepare for release x.y.z`
 1. Run `make release` to tag the code, build the release for all supported platforms, package it with goreleaser and push it to homebrew and github with changelog.
 1. A browser window should open for the homebrew pull request. Mark all `[X]` checkboxes and submit.
