@@ -12,7 +12,7 @@ The log format can be controlled with the `log.access.format` parameter which is
 ## Certificate Stores
 ##### 1.2
 
-fabio has support for dynamic certificate stores which allow you to store certificates in a central place and update them at runtime without restarting fabio. You can store certificates in files, directories, on HTTP servers in [Consul](https://consul.io/) or in [Vault](https://vaultproject.io/).
+fabio has support for dynamic certificate stores which allow you to store or issue certificates in a central place and update them at runtime without restarting fabio. You can store certificates in files, directories, on HTTP servers in [Consul](https://consul.io/) or in [Vault](https://vaultproject.io/).
 
 See [Certificate Stores](./Certificate-Stores) for more detail.
 
