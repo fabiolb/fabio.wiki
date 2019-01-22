@@ -260,7 +260,7 @@ $ curl -v -H 'Trace: abc' -H 'Host: foo.com' 'http://localhost:9999/bar/baz'
 
 fabio can use [Vault](https://vaultproject.io) as a secure key/value store to store certificates.
 As of 1.6.0 fabio can use the PKI support of Vault to generate TLS certificates on demand.
-See [fabio.properties](https://github.com/fabiolb/fabio/blob/master/fabio.properties) for details.
+See [fabio.properties](https://github.com/fabiolb/fabio/blob/master/fabio.properties) and [the wiki](https://github.com/fabiolb/fabio/wiki/Certificate-Stores#vault-kv) for details.
 
 ## Websocket Support
 ##### 1.0.5
