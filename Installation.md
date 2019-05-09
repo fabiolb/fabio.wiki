@@ -1,8 +1,8 @@
-Install from source, [binary](https://github.com/eBay/fabio/releases), [Docker](https://hub.docker.com/r/magiconair/fabio/) or [Homebrew](http://brew.sh).
+Install from source, [binary](https://github.com/fabiolb/fabio/releases), [Docker](https://hub.docker.com/r/magiconair/fabio/) or [Homebrew](http://brew.sh).
 
-    GO15VENDOREXPERIMENT=1 go get github.com/eBay/fabio (go1.5.x)
+    GO15VENDOREXPERIMENT=1 go get github.com/fabiolb/fabio (go1.5.x)
 
-    go get github.com/eBay/fabio                        (>= go1.6)
+    go get github.com/fabiolb/fabio                     (>= go1.6)
 
     brew install fabio                                  (OSX/macOS stable 1.1.x)
     brew install --devel fabio                          (OSX/macOS devel  1.2.x)
