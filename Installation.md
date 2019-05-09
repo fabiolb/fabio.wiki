@@ -9,7 +9,7 @@ Install from source, [binary](https://github.com/eBay/fabio/releases), [Docker](
 
     docker pull magiconair/fabio                        (Docker)
 
-    https://github.com/eBay/fabio/releases              (pre-built binaries)
+    https://github.com/fabiolb/fabio/releases           (pre-built binaries)
 
 To start fabio run
 
