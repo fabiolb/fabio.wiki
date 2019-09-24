@@ -151,6 +151,10 @@ The path to vault must be provided in the `VAULT_ADDR` environment
 variable. The token must be provided in the `VAULT_TOKEN` environment
 variable.
 
+If you're running Vault with SSL, then you will also need to ensure that your
+CA's certificate is accessible to Fabio, and then set the `VAULT_CAPATH`
+environment variable to its path, i.e. `/etc/ssl/vault/ca.pem`.
+
 **fabio versions <= 1.2.1** require a token with root and/or sudo privileges to
 create an orphan token for itself. This required fabio to have more privileges
 than it needs and it also prevented revoking the fabio token if the parent
