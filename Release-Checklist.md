@@ -10,6 +10,7 @@
 1. Is the `GITHUB_TOKEN` environment variable set with a valid github api token? (required for goreleaser)
    If not, create one at https://github.com/settings/tokens
 1. Does https://github.com/magiconair/homebrew-core exist? (required for homebrew update)
+1. Check that the docker login works, e.g. `docker login -u magiconair`
 
 ## Pre-flight
 
