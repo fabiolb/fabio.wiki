@@ -3,6 +3,7 @@
 1. Is `git` setup for signed commits? (the release tags are signed)
    `git config --global user.signingkey <gpg signing key>`
 
+1. Run `brew install make git bazaar consul vault`
 1. Is homebrew up-to-date? Run `brew update ; brew cleanup`
 1. Is the latest consul and vault installed via homebrew? Check with `consul verson` and `vault version`.
 1. Is `goreleaser` installed? If not run `brew install goreleaser`.
