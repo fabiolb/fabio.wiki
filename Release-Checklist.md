@@ -5,7 +5,7 @@
 
 1. Run `brew install make git bazaar consul vault`
 1. Is homebrew up-to-date? Run `brew update ; brew cleanup`
-1. Is the latest consul and vault installed via homebrew? Check with `consul verson` and `vault version`.
+1. Is the latest consul and vault installed via homebrew? Check with `consul version` and `vault version`.
 1. Is `goreleaser` installed? If not run `brew install goreleaser`.
 1. Is the `GITHUB_TOKEN` environment variable set with a valid github api token? (required for goreleaser)
    If not, create one at https://github.com/settings/tokens
