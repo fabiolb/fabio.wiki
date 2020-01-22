@@ -21,4 +21,4 @@ Feel free to help improving the documentation with deployment scenarios, real-wo
 
 Thanks for using fabio
 
-Frank Schroeder
+The Fabio Authors
