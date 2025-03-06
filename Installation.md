@@ -1,4 +1,4 @@
-Install from source, [binary](https://github.com/fabiolb/fabio/releases), [Docker](https://hub.docker.com/r/magiconair/fabio/).
+Install from source, [binary](https://github.com/fabiolb/fabio/releases), [Docker](https://hub.docker.com/r/fabiolb/fabio/).
 
     go install github.com/fabiolb/fabio@latest          (>= go1.13)
 
