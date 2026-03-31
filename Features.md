@@ -241,7 +241,7 @@ send the full URL instead of just the request URI which usually does not match
 any route but the default one - if configured.
 
 ## Request Tracing
-##### 1.0.0
+##### 1.0.0 - 1.6.11 (removed 1.7.0)
 
 To trace how a request is routed you can add a `Trace` header with an non-
 empty value which is truncated at 16 characters to keep the log output short.
